@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191331-B286-DmitrovicConstantOneMixedNormPointEvaluation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $0<p,q\\le\\infty$ and $0<\\alpha<\\infty$, does every $f\\in H^{p,q,\\alpha}$ and every $z\\in\\mathbb D$ satisfy\n\n$$\n|f(z)|\\le \\frac{\\|f\\|_{p,q,\\alpha}}{(1-|z|^2)^{\\alpha+1/p}}\\,?\n$$",
+          "title": "Dmitrović’s constant-one point evaluation conjecture for mixed-norm spaces",
+          "value": "The estimate asks whether the norm of point evaluation is bounded by the boundary factor (1 − |z|²) raised to −(α + 1/p) with coefficient one for all exponent pairs. The question includes finite p with q > p and the endpoint q = ∞."
+        },
+        "zh": {
+          "statement": "对任意 $0<p,q\\le\\infty$ 和 $0<\\alpha<\\infty$，是否每个 $f\\in H^{p,q,\\alpha}$ 及每个 $z\\in\\mathbb D$ 都满足下式？\n\n$$\n|f(z)|\\le \\frac{\\|f\\|_{p,q,\\alpha}}{(1-|z|^2)^{\\alpha+1/p}}\n$$",
+          "title": "Dmitrović 混合范数空间的常数为 1 的点值估计猜想",
+          "value": "该估计询问，对所有指数对，点值泛函的范数是否都以系数 1 受边界因子 (1 − |z|²) 的 −(α + 1/p) 次方控制。范围包括有限 p 时的 q > p 以及 q = ∞ 的端点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. Dmitrović"
+        ],
+        "locator": "DOI 10.7153/oam-2024-18-42. End of §2, “CONJECTURE,” printed p. 705. The mixed-norm definitions are on printed p. 697.",
+        "path": "README.md",
+        "prior_credit": "Dmitrović poses the universal estimate at the end of §2 and gives a constant-one estimate in Lemma 2 for p = ∞ or 0 < q ≤ p < ∞. TrureTuring contributors formally refute the universal estimate in D5.S3.Analytic.MixedNorm.DmitrovicPointEvaluation.Result.result at revision 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+        "revision": "93c767eed90d735b4e25b8333dd3975c4fd3656f",
+        "sha256": "433abd7abed33aa84eedb30ac7a1277c9d0439bd52578c71e4f5227e1f61cd52"
+      },
+      "state": "preparing",
+      "target_digest": "b0361d4214d286a851d5ee32055f94b925bc69ddf69b2a7fde62d06e9cd8dddb"
+    }
+  }
 }
