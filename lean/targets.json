@@ -16,23 +16,23 @@
         "en": {
           "statement": "For every $0<p,q\\le\\infty$ and $0<\\alpha<\\infty$, does every $f\\in H^{p,q,\\alpha}$ and every $z\\in\\mathbb D$ satisfy\n\n$$\n|f(z)|\\le \\frac{\\|f\\|_{p,q,\\alpha}}{(1-|z|^2)^{\\alpha+1/p}}\\,?\n$$",
           "title": "Dmitrović’s constant-one point evaluation conjecture for mixed-norm spaces",
-          "value": "The estimate asks whether the norm of point evaluation is bounded by the boundary factor (1 − |z|²) raised to −(α + 1/p) with coefficient one for all exponent pairs. The question includes finite p with q > p and the endpoint q = ∞."
+          "value": "The conjecture asks whether the point evaluation bound holds with constant one for every admissible pair of mixed-norm exponents. Its denominator is one minus the squared modulus of the point, raised to the weight parameter plus the reciprocal of the angular exponent. The range includes a finite angular exponent paired with a larger radial exponent, including an infinite radial exponent."
         },
         "zh": {
           "statement": "对任意 $0<p,q\\le\\infty$ 和 $0<\\alpha<\\infty$，是否每个 $f\\in H^{p,q,\\alpha}$ 及每个 $z\\in\\mathbb D$ 都满足下式？\n\n$$\n|f(z)|\\le \\frac{\\|f\\|_{p,q,\\alpha}}{(1-|z|^2)^{\\alpha+1/p}}\n$$",
           "title": "Dmitrović 混合范数空间的常数为 1 的点值估计猜想",
-          "value": "该估计询问，对所有指数对，点值泛函的范数是否都以系数 1 受边界因子 (1 − |z|²) 的 −(α + 1/p) 次方控制。范围包括有限 p 时的 q > p 以及 q = ∞ 的端点。"
+          "value": "猜想询问，点值上界能否对所有允许的混合范数指数对取常数一。分母的底数是一减去求值点的模的平方，幂指数是权重参数与角向指数倒数之和。范围包括角向指数有限且径向指数更大的情形，也包括径向指数无穷的端点。"
         }
       },
       "source": {
         "authors": [
           "D. Dmitrović"
         ],
-        "locator": "DOI 10.7153/oam-2024-18-42. End of §2, “CONJECTURE,” printed p. 705. The mixed-norm definitions are on printed p. 697.",
+        "locator": "The conjecture appears at the end of section two on printed page 705. The definitions of the angular mean and mixed norm are on printed page 697. The wording and page references follow the archived transcription.",
         "path": "README.md",
-        "prior_credit": "Dmitrović poses the universal estimate at the end of §2 and gives a constant-one estimate in Lemma 2 for p = ∞ or 0 < q ≤ p < ∞. TrureTuring contributors formally refute the universal estimate in D5.S3.Analytic.MixedNorm.DmitrovicPointEvaluation.Result.result at revision 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
-        "revision": "93c767eed90d735b4e25b8333dd3975c4fd3656f",
-        "sha256": "433abd7abed33aa84eedb30ac7a1277c9d0439bd52578c71e4f5227e1f61cd52"
+        "prior_credit": "The archived transcription attributes the universal conjecture to D. Dmitrović. It records that Lemma Two establishes the bound with constant one when the angular exponent is infinite or when both exponents are finite and the radial exponent is at most the angular exponent. TrureTuring contributors later formally refuted the full conjecture by an admissible counterexample.",
+        "revision": "7f18d5c561033138ba712ac7454b004a3ddc1657",
+        "sha256": "ea4e6f0ce18c9bc38b06c92c37ba0c1f22359a2259b2bef440fdc53a0a5e8d5b"
       },
       "state": "preparing",
       "target_digest": "b0361d4214d286a851d5ee32055f94b925bc69ddf69b2a7fde62d06e9cd8dddb"
