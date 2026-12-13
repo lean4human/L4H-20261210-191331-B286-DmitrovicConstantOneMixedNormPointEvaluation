@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $0<p,q\\le\\infty$ and $0<\\alpha<\\infty$, does every $f\\in H^{p,q,\\alpha}$ and every $z\\in\\mathbb D$ satisfy",
+      "id": "parameter-quantifiers",
+      "lean_fragment": "  ∀ (p q : ℝ≥0∞) (α : ℝ), 0 < p → 0 < q → 0 < α →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The space $H^{p,q,\\alpha}$ consists of the holomorphic functions on $\\mathbb D$ with $\\|f\\|_{p,q,\\alpha}<\\infty$. Use $1/\\infty=0$.",
+      "id": "holomorphic-finite-norm-membership",
+      "lean_fragment": "    ∀ f : ℂ → ℂ, DifferentiableOn ℂ f (Metric.ball 0 1) → dmitrovicMixedNorm p q α f < ∞ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对任意 $0<p,q\\le\\infty$ 和 $0<\\alpha<\\infty$，是否每个 $f\\in H^{p,q,\\alpha}$ 及每个 $z\\in\\mathbb D$ 都满足下式？",
+      "id": "evaluation-domain",
+      "lean_fragment": "    ∀ z : ℂ, ‖z‖ < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left(\\dfrac{1}{2\\pi}\\displaystyle\\int_0^{2\\pi}|f(re^{i\\theta})|^p\\,d\\theta\\right)^{1/p},\n& 0<p<\\infty,\\\\",
+      "id": "finite-angular-mean",
+      "lean_fragment": "  else ((∫⁻ θ in Set.Ioc (0 : ℝ) (2 * Real.pi),\n          (‖f (r * Complex.exp (θ * Complex.I))‖₊ : ℝ≥0∞) ^ p.toReal) /\n        ENNReal.ofReal (2 * Real.pi)) ^ (1 / p.toReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\displaystyle\\sup_{0\\le\\theta\\le 2\\pi}|f(re^{i\\theta})|,\n& p=\\infty.",
+      "id": "infinite-angular-mean",
+      "lean_fragment": "  if p = ∞ then ⨆ θ : ℝ, (‖f (r * Complex.exp (θ * Complex.I))‖₊ : ℝ≥0∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left(2\\alpha q\\displaystyle\\int_0^1 r(1-r^2)^{\\alpha q-1}M_p(r,f)^q\\,dr\\right)^{1/q},\n& 0<q<\\infty,\\\\",
+      "id": "finite-radial-norm",
+      "lean_fragment": "  else (ENNReal.ofReal (2 * α * q.toReal) *\n        ∫⁻ r in Set.Ioo (0 : ℝ) 1,\n          ENNReal.ofReal (r * (1 - r ^ 2) ^ (α * q.toReal - 1)) *\n            dmitrovicCircleMean p f r ^ q.toReal) ^ (1 / q.toReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\displaystyle\\sup_{0<r<1}(1-r^2)^\\alpha M_p(r,f),\n& q=\\infty.",
+      "id": "infinite-radial-norm",
+      "lean_fragment": "  if q = ∞ then ⨆ r ∈ Set.Ioo (0 : ℝ) 1,\n    ENNReal.ofReal ((1 - r ^ 2) ^ α) * dmitrovicCircleMean p f r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$H^{p,q,\\alpha}$ 由 $\\mathbb D$ 上满足 $\\|f\\|_{p,q,\\alpha}<\\infty$ 的全纯函数组成。约定 $1/\\infty=0$。",
+      "id": "reciprocal-at-infinity",
+      "lean_fragment": "/-- Dmitrović's conjecture (Oper. Matrices 18 (2024), p. 705), in multiplied-out form;\nfor p = ∞, `1 / p.toReal = 0`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℝ≥0∞) (α : ℝ), 0 < p → 0 < q → 0 < α →\n    ∀ f : ℂ → ℂ, DifferentiableOn ℂ f (Metric.ball 0 1) → dmitrovicMixedNorm p q α f < ∞ →\n    ∀ z : ℂ, ‖z‖ < 1 →\n      ENNReal.ofReal ‖f z‖ * ENNReal.ofReal ((1 - ‖z‖ ^ 2) ^ (α + 1 / p.toReal)) ≤\n        dmitrovicMixedNorm p q α f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对任意 $0<p,q\\le\\infty$ 和 $0<\\alpha<\\infty$，是否每个 $f\\in H^{p,q,\\alpha}$ 及每个 $z\\in\\mathbb D$ 都满足下式？\n\n$$\n|f(z)|\\le \\frac{\\|f\\|_{p,q,\\alpha}}{(1-|z|^2)^{\\alpha+1/p}}\n$$",
+      "id": "constant-one-inequality",
+      "lean_fragment": "    ∀ z : ℂ, ‖z‖ < 1 →\n      ENNReal.ofReal ‖f z‖ * ENNReal.ofReal ((1 - ‖z‖ ^ 2) ^ (α + 1 / p.toReal)) ≤\n        dmitrovicMixedNorm p q α f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7f18d5c561033138ba712ac7454b004a3ddc1657",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition expresses the original constant-one inequality for all permitted exponents, functions and disk points. It uses the paper's two angular and two radial cases and multiplies by the positive denominator. This formulation also gives the later refutation the same universal statement to negate.",
+      "credit": "Dušica Dmitrović poses the conjecture on printed page 705. Trureturing contributors formalize the universal proposition and refute it. In the fixed Lean result, the angular exponent and weight parameter are both one, and the radial exponent is two.",
+      "motivation": "A point evaluation on a holomorphic mixed-norm space can grow near the disk boundary. Dmitrović’s Lemma 2 gives an upper constant of one for infinite angular exponent and when the finite radial exponent lies below or equals the finite angular exponent. It gives larger estimates when the radial exponent exceeds the finite angular exponent. The conjecture asks whether one suffices throughout.",
+      "statement": "For every $0<p,q\\le\\infty$ and $0<\\alpha<\\infty$, does every $f\\in H^{p,q,\\alpha}$ and every $z\\in\\mathbb D$ satisfy\n\n$$\n|f(z)|\\le \\frac{\\|f\\|_{p,q,\\alpha}}{(1-|z|^2)^{\\alpha+1/p}}\\,?\n$$",
+      "title": "Dmitrović’s constant-one point evaluation conjecture for mixed-norm spaces"
+    },
+    "zh": {
+      "contribution": "登记的 Lean 命题保留原猜想对参数、函数和圆盘内取值点的全称量化，按原文定义角向平均与混合范数的有限和无穷分支，并以严格为正的分母作等价移项。后续否证针对同一条全称命题。",
+      "credit": "Dušica Dmitrović 在印刷第 705 页提出猜想。Trureturing 贡献者形式化了这条全称命题并给出否证。固定 Lean 定理采用角向指数和权重参数均为一、径向指数为二的反例。",
+      "motivation": "全纯混合范数空间的点值泛函可以在圆盘边缘附近增长。Dmitrović 的引理 2 在角向指数为无穷时，以及有限径向指数不超过有限角向指数时，给出常数一的上界。在径向指数超过有限角向指数时，引理给出更大的上界。猜想询问常数一能否覆盖全部允许参数。",
+      "statement": "对任意 $0<p,q\\le\\infty$ 和 $0<\\alpha<\\infty$，是否每个 $f\\in H^{p,q,\\alpha}$ 及每个 $z\\in\\mathbb D$ 都满足下式？\n\n$$\n|f(z)|\\le \\frac{\\|f\\|_{p,q,\\alpha}}{(1-|z|^2)^{\\alpha+1/p}}\n$$",
+      "title": "Dmitrović 混合范数空间的常数为 1 的点值估计猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191331-B286-DmitrovicConstantOneMixedNormPointEvaluation",
+  "review_scope": {
+    "boundary_cases": "Finite p and q may be below one. The equality q=p and all infinity combinations are included. At p=∞ the angular mean is a supremum and 1/p is zero. At q=∞ the radial weighted supremum replaces the integral. The evaluation z=0 is included with weight one and |z|=1 is excluded. Angular endpoints agree by periodicity and the endpoints of the finite integrals have zero Lebesgue measure.",
+    "correspondence": {
+      "conclusion": "For s=1−|z|²∈(0,1], the weight W=s^(α+1/p) is finite and strictly positive, including p=∞ where the exponent is α. The source bound is equivalent to |f(z)|W≤‖f‖_{p,q,α}. Both factors and the norm have finite nonnegative real values under the hypotheses, and their images in ℝ≥0∞ preserve the product and order.",
+      "correspondence": "Admin and context agree on revision 5. The English and Chinese statements and assumptions in admin.json occur verbatim in manuscript.md. The local manuscript and target match the pinned source commit byte for byte. The admin Lean input equals Target.lean and the SHA-256 matches context.json. The target has the same imported modules, definitions and proposition as the pinned Defs.lean after accounting for namespace and the three declaration names. https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Analytic/MixedNorm/DmitrovicPointEvaluation/Defs.lean#L20-L43",
+      "definitions": "Printed p. 697 defines the open unit disk and the finite/infinite angular and radial branches, including the 1/(2π) and 2αq normalizations. Printed p. 698 supplies 1/∞=0. The Lean circle mean uses Lebesgue measure on (0,2π] and the same angular values by periodicity for p=∞. Its radial norm uses (0,1) for both branches.",
+      "hypotheses": "Strict positivity of p, q and α, complex differentiability on the open unit disk, finiteness of the mixed norm, and an interior evaluation point. The complex function's values outside the disk are unrestricted and every holomorphic disk function has such an extension.",
+      "reviewer": "site-review-rySwn4t-Tev-gngxE1End-zodh867m6uXhMbMjD1cks",
+      "scope": "The subject of acceptance is the correspondence of the fixed Lean statement with the published universal conjecture. Printed p. 700 attributes the partial positive estimate to Dmitrović. The pinned upstream Result.lean provides both the later refutation of that universal claim and a stronger counterexample theorem for each finite p>0, q>p including q=∞, and α>0. The archive's transcription and bibliographic note reproduce the p. 705 statement. The archive also flags a reported dissertation restatement as unverified. https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Analytic/MixedNorm/DmitrovicPointEvaluation/Result.lean#L47-L54 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/Problems/dmitrovic-2024-mixed-norm-point-evaluation-refutation.md#L15-L50 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/Library/AnalyticClosure/dmitrovic2024norm.md#L18-L50",
+      "source_statement": "D. Dmitrović, Norm of composition operator on mixed norm spaces, DOI 10.7153/oam-2024-18-42, printed p. 705 (PDF p. 9), last CONJECTURE of §2. It asserts |f(z)|≤‖f‖_{p,q,α}/(1−|z|²)^(α+1/p) for all 0<p,q≤∞, finite α>0 and f∈H^{p,q,α}. The point z is arbitrary in the unit disk by the definition of F_z in §2.1, printed p. 700. https://files.ele-math.com/articles/oam-18-42.pdf#page=9"
+    },
+    "dependencies": "The target uses the listed Mathlib imports, the Lebesgue nonnegative integral, positive-base real powers, ℝ≥0∞ operations and complex differentiability on an open ball. Holomorphy gives continuity on the disk and measurability of the angular and radial integrands. The source review used the publisher PDF and text sidecar together with the pinned manuscript, target and cited source texts. Result.lean imports CircleMean and FirstOrderGap for its counterexamples. Verification was static and included exact arithmetic for the independent example.",
+    "domains": "p,q range over strictly positive extended nonnegative reals, including ∞ independently. α ranges over positive real numbers. The holomorphic domain and the evaluation domain are the open complex unit disk. The norm integrates or takes a supremum over radii 0<r<1.",
+    "nonvacuity": "The nonzero constant f≡1 is holomorphic with mixed norm one for all admissible parameters. At finite q the density integral is one by u=r² and αq>0. At q=∞ the weight has supremum one as r tends to zero. At z=0 the estimate is an equality for this constant. As an independent arithmetic check, take (p,q,α)=(1,2,1), f(w)=(1+w/2)² and z=1/4. Then |f(re^{iθ})|=|1+re^{iθ}/2|², so M₁(r,f)=1+r²/4 by the zero angular mean of cos θ. Writing u=r², the squared mixed norm is 2∫₀¹ (1−u)(1+u/4)² du=113/96. The weighted evaluation is 18225/16384, whose square exceeds 113/96 by 48539171/805306368.",
+    "preparer": "site-publication-7f18d5c561033138ba712ac7454b004a3ddc1657",
+    "reviewer": "site-review-rySwn4t-Tev-gngxE1End-zodh867m6uXhMbMjD1cks",
+    "source_sha256": "ea4e6f0ce18c9bc38b06c92c37ba0c1f22359a2259b2bef440fdc53a0a5e8d5b",
+    "target_digest": "b0361d4214d286a851d5ee32055f94b925bc69ddf69b2a7fde62d06e9cd8dddb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. Dmitrović"
+    ],
+    "locator": "The conjecture appears at the end of section two on printed page 705. The definitions of the angular mean and mixed norm are on printed page 697. The wording and page references follow the archived transcription.",
+    "path": "README.md",
+    "prior_credit": "The archived transcription attributes the universal conjecture to D. Dmitrović. It records that Lemma Two establishes the bound with constant one when the angular exponent is infinite or when both exponents are finite and the radial exponent is at most the angular exponent. TrureTuring contributors later formally refuted the full conjecture by an admissible counterexample.",
+    "revision": "7f18d5c561033138ba712ac7454b004a3ddc1657",
+    "sha256": "ea4e6f0ce18c9bc38b06c92c37ba0c1f22359a2259b2bef440fdc53a0a5e8d5b"
+  },
+  "source_digest": "ea4e6f0ce18c9bc38b06c92c37ba0c1f22359a2259b2bef440fdc53a0a5e8d5b",
+  "sources": {
+    "README.md": {
+      "sha256": "ea4e6f0ce18c9bc38b06c92c37ba0c1f22359a2259b2bef440fdc53a0a5e8d5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Measure.Lebesgue.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.NNReal\nimport Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv\n\n/-! The source definitions of the mixed norm and point evaluation. -/\n\nopen MeasureTheory\nopen scoped ENNReal\n\n/-- Integral mean of order p on the circle of radius r (p = ∞: angular supremum). -/\nnoncomputable def dmitrovicCircleMean (p : ℝ≥0∞) (f : ℂ → ℂ) (r : ℝ) : ℝ≥0∞ :=\n  if p = ∞ then ⨆ θ : ℝ, (‖f (r * Complex.exp (θ * Complex.I))‖₊ : ℝ≥0∞)\n  else ((∫⁻ θ in Set.Ioc (0 : ℝ) (2 * Real.pi),\n          (‖f (r * Complex.exp (θ * Complex.I))‖₊ : ℝ≥0∞) ^ p.toReal) /\n        ENNReal.ofReal (2 * Real.pi)) ^ (1 / p.toReal)\n\n/-- The mixed norm ‖f‖_{p,q,α} of Dmitrović (and Flett). -/\nnoncomputable def dmitrovicMixedNorm (p q : ℝ≥0∞) (α : ℝ) (f : ℂ → ℂ) : ℝ≥0∞ :=\n  if q = ∞ then ⨆ r ∈ Set.Ioo (0 : ℝ) 1,\n    ENNReal.ofReal ((1 - r ^ 2) ^ α) * dmitrovicCircleMean p f r\n  else (ENNReal.ofReal (2 * α * q.toReal) *\n        ∫⁻ r in Set.Ioo (0 : ℝ) 1,\n          ENNReal.ofReal (r * (1 - r ^ 2) ^ (α * q.toReal - 1)) *\n            dmitrovicCircleMean p f r ^ q.toReal) ^ (1 / q.toReal)\n\n/-- Dmitrović's conjecture (Oper. Matrices 18 (2024), p. 705), in multiplied-out form;\nfor p = ∞, `1 / p.toReal = 0`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℝ≥0∞) (α : ℝ), 0 < p → 0 < q → 0 < α →\n    ∀ f : ℂ → ℂ, DifferentiableOn ℂ f (Metric.ball 0 1) → dmitrovicMixedNorm p q α f < ∞ →\n    ∀ z : ℂ, ‖z‖ < 1 →\n      ENNReal.ofReal ‖f z‖ * ENNReal.ofReal ((1 - ‖z‖ ^ 2) ^ (α + 1 / p.toReal)) ≤\n        dmitrovicMixedNorm p q α f\n",
+    "state": "preparing",
+    "target_digest": "b0361d4214d286a851d5ee32055f94b925bc69ddf69b2a7fde62d06e9cd8dddb"
+  },
+  "target_id": "proposition"
+}
