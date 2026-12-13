@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p and q may equal ∞ independently and may be less than one. The zero exponents, α=0 and infinite α are excluded.",
+      "clause": "parameter-quantifiers",
+      "conclusion": "Every admissible parameter triple is subject to the same normalized inequality.",
+      "definitions": "ℝ≥0∞ contains the nonnegative reals and ∞. α is a real number.",
+      "dependencies": "The finite expression for each exponent is used via toReal in its finite branch, with the separate p=∞ reciprocal rule in the conclusion.",
+      "hypotheses": "The three positive-premise arrows give 0<p,q≤∞ and 0<α<∞.",
+      "nonvacuity": "For example p=1, q=2, α=1 is allowed, as are p=q=∞ and α=1.",
+      "quantifiers": "Publisher p. 705 universally quantifies p, q and α. Both translations preserve the three universal binders.",
+      "scope_and_credit": "The parameters have the full scope of Dmitrović's p. 705 conjecture. Lemma 2 and the later counterexample theorem address particular ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Complex derivative conditions are confined to the open disk. Disk functions extend to ℂ with arbitrary outside values because both the derivative test and every sampled norm or evaluation point are local to the disk.",
+      "clause": "holomorphic-finite-norm-membership",
+      "conclusion": "The evaluation estimate applies whenever both membership conditions hold.",
+      "definitions": "Publisher p. 697 defines H^{p,q,α} by holomorphy on 𝔻 and finiteness of the mixed norm. The Chinese assumptions give the same membership test.",
+      "dependencies": "The mixed-norm premise refers to the angular and radial definitions below. Local complex differentiability is equivalent to the usual holomorphy condition on this open set.",
+      "hypotheses": "DifferentiableOn ℂ f (Metric.ball 0 1) is holomorphy on the open unit disk. The next premise is the strict bound of the norm by ∞.",
+      "nonvacuity": "The constant function one has norm one, and the counterexample uses a polynomial of finite norm.",
+      "quantifiers": "For each admissible parameter triple, the claim applies to every member f of the mixed-norm space.",
+      "scope_and_credit": "This is publisher p. 697's function class for the p. 705 conjecture, in the representation used by upstream Defs.lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is an eligible point and the unit circle is excluded. The norm permits nonreal points and every argument.",
+      "clause": "evaluation-domain",
+      "conclusion": "After fixing the function, the same inequality applies at every eligible evaluation point.",
+      "definitions": "The paper defines F_z f=f(z) for z∈𝔻 in §2.1, p. 700, and writes f(z) in the conjecture on p. 705.",
+      "dependencies": "The complex norm equals the modulus used in the paper and both translations.",
+      "hypotheses": "‖z‖<1 is the open disk membership condition and gives 1−‖z‖²>0.",
+      "nonvacuity": "The choices z=0 and z=1/4 are both eligible at every parameter triple.",
+      "quantifiers": "The target asserts the estimate for every complex z satisfying the disk condition, following the universal point evaluation in the English and Chinese statements.",
+      "scope_and_credit": "The universal point binder makes the p. 705 conjecture's point evaluation context from p. 700 explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite positive p below one is retained. Switching between closed and half-open angular intervals changes only Lebesgue-null endpoints.",
+      "clause": "finite-angular-mean",
+      "conclusion": "This yields the publisher p. 697 value M_p(r,f) for the later radial operations.",
+      "definitions": "The Lean branch takes the nonnegative Lebesgue integral of |f(re^{iθ})|^p on (0,2π], divides by 2π, then raises to 1/p. Both manuscript translations use the same formula.",
+      "dependencies": "The nonnegative integral and real powers give the classical integral for the continuous nonnegative integrand. The complex exponential parametrizes the same circle.",
+      "hypotheses": "The target assumes p>0 and this branch applies when p≠∞, so p.toReal is finite and positive. Holomorphy gives continuity of the integrand on the circle.",
+      "nonvacuity": "For f≡1 the integral divided by 2π is one at every r.",
+      "quantifiers": "For every finite positive p and each radius 0<r<1, the mean uses all angles of a single full turn.",
+      "scope_and_credit": "The normalization and power are from publisher p. 697, and the pinned upstream definition uses the same interval and integrand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The possible extra angular endpoint 2π duplicates angle zero. Continuity on a period makes the angular supremum finite.",
+      "clause": "infinite-angular-mean",
+      "conclusion": "The supremum is the publisher's M_∞(r,f) in both radial branches.",
+      "definitions": "Lean takes the supremum of the modulus over θ∈ℝ. Periodicity gives the same range of values as the publisher's [0,2π) and both manuscript versions' [0,2π].",
+      "dependencies": "Periodicity of exp(iθ) and equality of the ℝ≥0∞-valued norm with the embedded complex modulus give the same supremum.",
+      "hypotheses": "The p=∞ branch is selected explicitly, and each circle of radius r lies inside the holomorphic domain.",
+      "nonvacuity": "For f≡1 the angular supremum is one.",
+      "quantifiers": "For p=∞ and each radius 0<r<1, the angular supremum covers one full circle.",
+      "scope_and_credit": "The angular supremum is Dmitrović's p. 697 definition and appears in the pinned Defs.lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open interval excludes r=0 and r=1, both null for Lebesgue measure. The exponent αq−1 can be negative, with its full endpoint behavior retained. For every αq>0 the density has finite total mass.",
+      "clause": "finite-radial-norm",
+      "conclusion": "The radial integral and outer root give the paper's finite-q mixed norm. Membership requires the resulting value to be finite.",
+      "definitions": "The formula is the 1/q power of 2αq times the integral of r(1−r²)^(αq−1)M_p(r,f)^q. The Lean expression agrees with printed p. 697 and both translations.",
+      "dependencies": "The finite or infinite angular mean is used as appropriate. On compact radial subintervals continuity of f on the sampled circles yields continuity of the angular mean by uniform continuity and compactness, hence measurability.",
+      "hypotheses": "Finite q>0 and α>0 make the prefactor and outer root exponent positive. For 0<r<1, the radial base is strictly positive and the density is nonnegative.",
+      "nonvacuity": "For f≡1 the normalized density integrates to one. At p=1, q=2 and α=1 the polynomial example gives squared norm 113/96.",
+      "quantifiers": "For any finite positive q and admissible p and α, the norm integrates over all radii 0<r<1.",
+      "scope_and_credit": "This is the original paper's finite-q normalization, also copied in the pinned upstream definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint need not be attained for its limit to control the supremum. The extra values of the inner bounded indexed supremum away from the interval are bottom and the radius interval is nonempty. The case p=q=∞ is included.",
+      "clause": "infinite-radial-norm",
+      "conclusion": "The value is the publisher's q=∞ mixed norm, subject to the separate membership finiteness condition.",
+      "definitions": "The norm is the supremum of (1−r²)^α M_p(r,f) over the open interval. This matches both language versions and printed p. 697.",
+      "dependencies": "The real weight is nonnegative so its embedding by ENNReal.ofReal preserves its value. The construction depends on the same circle mean used for finite q.",
+      "hypotheses": "The q=∞ branch uses the positive real radial weight and the appropriate p branch of the angular mean.",
+      "nonvacuity": "For f≡1 the value is one as r tends to zero.",
+      "quantifiers": "For q=∞ and any admissible p and α, the supremum ranges over every 0<r<1.",
+      "scope_and_credit": "Dmitrović includes this norm in the original source. The later Result.lean separately includes the q=∞ endpoint in its stronger failure range for finite p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=0 is excluded by the target premises. Infinite q selects the supremum but does not change the evaluation exponent.",
+      "clause": "reciprocal-at-infinity",
+      "conclusion": "The weight exponent α+1/p.toReal is the publisher's α+1/p, with exponent α when p=∞.",
+      "definitions": "Publisher p. 698 and both translations use 1/∞=0. The Lean comment records the same rule for the expression used on line 32.",
+      "dependencies": "Uses ENNReal.toReal at ∞, Lean's totalized real division, and the actual weight expression on Target.lean line 32.",
+      "hypotheses": "If p is finite and positive, p.toReal is the corresponding positive real number. If p=∞, p.toReal=0 and real division gives 1/0=0 in Lean.",
+      "nonvacuity": "Both p=1 and p=∞ have admissible instances and yield respectively α+1 and α in the weight.",
+      "quantifiers": "The reciprocal convention applies in the exponent for every admissible angular p and all q, α, f and z.",
+      "scope_and_credit": "The convention is explicit on the publisher's p. 698 and is used in the pinned Defs.lean and its transcription.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weight is one at z=0. It is positive at every interior point and the proof uses no division at the excluded unit circle. At p=∞ the same equivalence uses the exponent α.",
+      "clause": "constant-one-inequality",
+      "conclusion": "Multiplication by W preserves the inequality and division by W recovers the quotient form. For finite nonnegative quantities the ℝ≥0∞ coercions preserve products and comparisons. This is the same constant-one upper bound in both directions.",
+      "definitions": "For W=(1−|z|²)^(α+1/p), the source reads |f(z)|≤‖f‖_{p,q,α}/W. The target has embedded |f(z)| multiplied by embedded W and compares this product with the embedded norm value.",
+      "dependencies": "The equivalence uses positivity of real powers of a positive base, the infinity reciprocal convention, the norm definitions and the finite nonnegative real embedding into ℝ≥0∞.",
+      "hypotheses": "Because |z|<1, the base 1−|z|² is positive and W is finite and strictly positive. The norm is finite by the membership premise.",
+      "nonvacuity": "As an independent arithmetic check, take (p,q,α)=(1,2,1), f(w)=(1+w/2)² and z=1/4. Then |f(re^{iθ})|=|1+re^{iθ}/2|², so M₁(r,f)=1+r²/4 by the zero angular mean of cos θ. Writing u=r², the squared mixed norm is 2∫₀¹ (1−u)(1+u/4)² du=113/96. The weighted evaluation is 18225/16384, whose square exceeds 113/96 by 48539171/805306368.",
+      "quantifiers": "Publisher p. 705 and both translations assert the estimate for all admissible p,q,α,f and z. Target.lean lines 29–33 have the corresponding universal premises and conclusion.",
+      "scope_and_credit": "The p. 705 inequality belongs to Dmitrović, whose Lemma 2 supplies the partial positive estimate. The later TrureTuring Result.result negates the same universal claim using (1,2,1). Its stronger theorem supplies a counterexample for each q>p with finite p, including q=∞. https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Analytic/MixedNorm/DmitrovicPointEvaluation/Result.lean#L47-L54",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7726be71465d1f891f5b7051b12160b46ae8ecebcff31902e143f7fd5682fe9f",
+  "repository": "lean4human/L4H-20261210-191331-B286-DmitrovicConstantOneMixedNormPointEvaluation",
+  "reviewer_operation": "site-review-rySwn4t-Tev-gngxE1End-zodh867m6uXhMbMjD1cks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewed publisher paragraph contains one universal constant-one inequality. PDF p. 9 and its text extraction agree on the parameter bounds, function membership and formula. The audit covers the parameter and function binders, the interior evaluation point implicit from §2.1, the two angular and two radial definitions on p. 697, the reciprocal convention on p. 698 and the equivalent normalized inequality. The revision-5 admin change from the local revision-4 record supplies the publisher PDF locator for the same source commit and target digest. The two admin translations match the manuscript's respective statements and assumptions byte for byte. The pinned archive's Problem section and the bibliographic note transcribe the published conjecture. The pinned Defs.lean carries that universal proposition. The archive's Gap and Evidence sections and the pinned Result.lean concern the later refutation. The published Lemma 2 states p/q≥1 in its finite-exponent constant-one case and also covers p=∞. The prior-solution citation correctly identifies Result.result at lines 47–54 and the specialization p=1, q=2, α=1. The archive's dissertation reference is a reported restatement, marked unverified in that archive. https://files.ele-math.com/articles/oam-18-42.pdf#page=9 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Analytic/MixedNorm/DmitrovicPointEvaluation/Result.lean#L47-L54 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/Problems/dmitrovic-2024-mixed-norm-point-evaluation-refutation.md#L15-L50 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/Library/AnalyticClosure/dmitrovic2024norm.md#L18-L50",
+  "source_digest": "ea4e6f0ce18c9bc38b06c92c37ba0c1f22359a2259b2bef440fdc53a0a5e8d5b",
+  "target_id": "proposition"
+}
